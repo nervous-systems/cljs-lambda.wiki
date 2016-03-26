@@ -1,3 +1,9 @@
+The `cljs-lambda` plugin enables the declaration of Lambda-deployable functions
+from Leiningen project files.
+
+[![Clojars
+Project](http://clojars.org/io.nervous/lein-cljs-lambda/latest-version.svg)](http://clojars.org/io.nervous/lein-cljs-lambda)
+
 # Configuration
 
 ## Resolution
@@ -46,8 +52,11 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
 ```clojure
 {:cljs-build-id "cljs-lambda-example"
  :aws-profile "cljs-lambda-profile"
- :defaults {:role "arn:aws:iam::151963828411:role/..."
-            :memory-size 512}
+ :defaults {:role        "arn:aws:iam::151963828411:role/..."
+            :memory-size 512
+            :runtime     :nodejs}
+ :env {:capture #{"EXACT_MATCH" #"PARTIAL_"}
+       :set     {"CUSTOM_VAR" "value"}
  :resource-dirs ["config"]
  :region us-west-2
  :functions
@@ -71,6 +80,17 @@ for the purposes of Lambda deployment.  Defaults to the first build.
 
 A sequence of directories, each appearing at the top-level in the resulting zip
 file.
+
+#### env
+
+`:capture` can be used to make available at runtime (on Lambda) portions of the
+compile/deploy-time environment.  The values of matching variables will be set
+in `process.env` before your project is loaded, from where they may be retrieved
+via `cljs-lambda.context/env` (or via Node's API, though `env`'ll help out w/
+testing)
+
+`:set` incorporates into the runtime environment arbitrary env values,
+overriding any conflicting names from `:capture`.
 
 #### role
 
