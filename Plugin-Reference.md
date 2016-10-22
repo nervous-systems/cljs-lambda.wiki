@@ -68,7 +68,9 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
    :invoke  cljs-lambda-example.cat/meow
    :create  false}
    :role    "arn:aws:iam::151963828411:role/..."
-   :description "Semi-pro"]}
+   :description "Semi-pro"
+   :vpc     {:subnets ["subnet-xyz"]
+             :security-groups ["sg-abc" "sg-def"]}}]}
 ```
 
 ####  cljs-build-id
@@ -98,6 +100,13 @@ IAM execution role identifier. A suitable placeholder can be created with `lein
 cljs-lambda default-iam-role.  While required, it (and any of the other keys)
 can be supplied as defaults via e.g. `:defaults {:role ...}` in the topmost map,
 as above.
+
+#### vpc
+
+Virtual Private Cloud configuration. You have to provide at least one subnet and
+at least one security group. Subnets and security groups must be from the same VPC.
+
+VPC is supported since 0.6.3-SNAPSHOT.
 
 #### create
 
