@@ -72,7 +72,8 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
    :role    "arn:aws:iam::151963828411:role/..."
    :description "Semi-pro"
    :vpc     {:subnets ["subnet-xyz"]
-             :security-groups ["sg-abc" "sg-def"]}}]}```
+             :security-groups ["sg-abc" "sg-def"]}}]}
+```
 
 ####  cljs-build-id
 
