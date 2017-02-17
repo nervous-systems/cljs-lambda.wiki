@@ -51,14 +51,16 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
 
 ```clojure
 {:cljs-build-id "cljs-lambda-example"
+ :compiler {:inputs  ["src"]
+            :options {:output-to ... :optimizations ... ...}}
  :aws-profile "cljs-lambda-profile"
  :defaults {:role        "arn:aws:iam::151963828411:role/..."
             :memory-size 512
             :runtime     :nodejs}
  :env {:capture #{"EXACT_MATCH" #"PARTIAL_"}
-       :set     {"CUSTOM_VAR" "value"}
+       :set     {"CUSTOM_VAR" "value"}}
  :resource-dirs ["config"]
- :region us-west-2
+ :region        us-west-2
  :functions
  [{:name    "dog-bark"
    :invoke  cljs-lambda-example.dog/bark
@@ -66,17 +68,24 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
    :timeout 30}
   {:name    "cat-meow"
    :invoke  cljs-lambda-example.cat/meow
-   :create  false}
+   :create  false
    :role    "arn:aws:iam::151963828411:role/..."
    :description "Semi-pro"
    :vpc     {:subnets ["subnet-xyz"]
-             :security-groups ["sg-abc" "sg-def"]}}]}
-```
+             :security-groups ["sg-abc" "sg-def"]}}]}```
 
 ####  cljs-build-id
 
+(excludes `:compile`)
+
 Names the `cljsbuild` entry which describes how your project ought to be built
-for the purposes of Lambda deployment.  Defaults to the first build.
+for the purposes of Lambda deployment.  Defaults to the first build, in the absence of `:compile`.
+
+#### compile
+
+(excludes `:cljs-build-id`)
+
+`:inputs` & `:options` to pass to the Clojurescript compiler.
 
 #### resource-dirs
 
