@@ -77,12 +77,12 @@ likely to be the limiting factor for `deploy`. Defaults to 5.
 
 ####  cljs-build-id
 
-(excludes `:compile`)
+(excludes `:compiler`)
 
 Names the `cljsbuild` entry which describes how your project ought to be built
 for the purposes of Lambda deployment.  Defaults to the first build, in the absence of `:compile`.
 
-#### compile
+#### compiler
 
 (excludes `:cljs-build-id`)
 
